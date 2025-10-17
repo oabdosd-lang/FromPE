@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FromPE - مودات ماين كرافت</title>
+    <style>
+    
+    /* تنسيقات إضافية للمودات */
+.mods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.mod-card {
+    background: var(--dark-black);
+    border: 2px solid var(--purple);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.mod-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+
+.mod-image {
+    width: 100%;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    font-weight: bold;
+    border: 1px solid var(--purple);
+}
+
+.mod-title {
+    color: var(--purple);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.mod-description {
+    color: var(--text-gray);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.mod-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.mod-type, .mod-version {
+    background: var(--purple);
+    color: var(--dark-black);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.mod-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.author-photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--purple);
+}
+
+.mod-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1rem;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.download-btn {
+    background: linear-gradient(45deg, var(--purple), var(--accent-purple));
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    background: linear-gradient(45deg, var(--accent-purple), var(--purple));
+    transform: translateY(-2px);
+}
+
+
+        @import url('https://fonts.cdnfonts.com/css/minecraft-4');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-black: #1a1a1a;
+            --dark-black: #0d0d0d;
+            --purple: #8b5cf6;
+            --light-purple: #a78bfa;
+            --accent-purple: #7c3aed;
+            --text-white: #f8fafc;
+            --text-gray: #cbd5e1;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الهيدر - محدث */
+        .header {
+            background-color: var(--dark-black);
+            padding: 1rem 0;
+            border-bottom: 3px solid var(--purple);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--purple);
+            font-family: 'Minecraft', sans-serif;
+            font-size: 2.8rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+        
+        .logo span {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
+        }
+        
+        /* قائمة الكمبيوتر */
+        .nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--purple);
+            color: var(--dark-black);
+            transform: translateY(-2px);
+        }
+        
+        .login-btn {
+            background: linear-gradient(45deg, var(--purple), var(--accent-purple));
+            color: var(--dark-black) !important;
+            font-weight: bold;
+            border: 2px solid var(--purple) !important;
+        }
+        
+        /* قائمة الجوال */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--dark-black);
+            border-top: 2px solid var(--purple);
+            padding: 1rem;
+            z-index: 1000;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 1rem;
+            border-bottom: 1px solid var(--primary-black);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .mobile-nav-link:hover {
+            background-color: var(--purple);
+            color: var(--dark-black);
+        }
+        
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-black) 0%, var(--primary-black) 100%);
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 2px solid var(--purple);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            color: var(--purple);
+            margin-bottom: 1rem;
+            font-family: 'Minecraft', sans-serif;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--purple), var(--accent-purple));
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+        }
+        
+        /* قسم رفع المودات */
+        .upload-section {
+            padding: 3rem 0;
+            display: none;
+        }
+        
+        .upload-section.active {
+            display: block;
+        }
+        
+        .upload-form {
+            background: var(--dark-black);
+            border: 2px solid var(--purple);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--purple);
+            border-radius: 8px;
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--light-purple);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, var(--purple), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* الفوتر */
+        .footer {
+            background-color: var(--dark-black);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 2px solid var(--purple);
+            color: var(--text-gray);
+            margin-top: 3rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>FromPE</h1>
+                    <span>مودات ماين كرافت</span>
+                </div>
+                
+                <!-- قائمة الكمبيوتر -->
+                <nav class="nav">
+                    <a href="#home" class="nav-link">الرئيسية</a>
+                    <a href="#upload" class="nav-link">رفع مود</a>
+                    <a href="#support" class="nav-link">الدعم الفني</a>
+                    <a href="#login" class="nav-link login-btn" id="loginBtn">تسجيل الدخول</a>
+                </nav>
+                
+                <!-- قائمة الجوال -->
+                <button class="mobile-menu-btn">☰</button>
+                <div class="mobile-menu">
+                    <a href="#home" class="mobile-nav-link">الرئيسية</a>
+                    <a href="#upload" class="mobile-nav-link">رفع مود</a>
+                    <a href="#support" class="mobile-nav-link">الدعم الفني</a>
+                    <a href="#login" class="mobile-nav-link" id="mobileLoginBtn">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>أفضل مودات ماين كرافت</h2>
+            <p>اكتشف وشارك أفضل الإضافات للعبة</p>
+            <a href="#upload" class="cta-button">ابدأ رفع المودات</a>
+        </div>
+    </section>
+
+    <!-- قسم رفع المودات -->
+    <section id="upload" class="upload-section">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--purple); margin-bottom: 2rem;">رفع مود جديد</h2>
+            <form class="upload-form" id="uploadForm">
+                <div class="form-group">
+                    <label class="form-label">اسم المود</label>
+                    <input type="text" class="form-input" id="modName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">وصف المود</label>
+                    <textarea class="form-input" id="modDescription" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">نوع المود</label>
+                    <select class="form-input" id="modType" required>
+                        <option value="">اختر النوع</option>
+                        <option value="mcpack">MCPack</option>
+                        <option value="mcaddon">MCAddon</option>
+                        <option value="mcworld">MCWorld</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">إصدار ماين كرافت</label>
+                    <input type="text" class="form-input" id="modVersion" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">صورة المود</label>
+                    <input type="file" class="form-input" id="modImage" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ملف المود</label>
+                    <input type="file" class="form-input" id="modFile" accept=".mcpack,.mcaddon,.mcworld" required>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">رفع المود</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 FromPE. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- إضافة Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+    
+    <script>
+        // إدارة التنقل
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                if (targetId === 'support') {
+                    window.open('https://wa.me/+212 640976288', '_blank'); // غير الرقم
+                    return;
+                }
+                
+                if (targetId === 'upload') {
+                    showUploadSection();
+                } else if (targetId === 'home') {
+                    showHomeSection();
+                }
+                
+                // إغلاق قائمة الجوال
+                document.querySelector('.mobile-menu').classList.remove('active');
+            });
+        });
+
+        // قائمة الجوال
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        });
+
+        function showUploadSection() {
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.upload-section').classList.add('active');
+        }
+
+        function showHomeSection() {
+            document.querySelector('.hero').style.display = 'block';
+            document.querySelector('.upload-section').classList.remove('active');
+        }
+
+        // منع إرسال الفورم مؤقتاً
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('جاري رفع المود... (هذه الوظيفة تحتاج إعداد Firebase)');
+        });
+    </script>
+    
+<!-- ضع هذه الأسطر قبل </body> -->
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="mods.js"></script>
+
+</body>
+</html>
